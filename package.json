@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "new:note": "node scripts/new-entry.mjs note",
+    "new:gallery": "node scripts/new-entry.mjs gallery"
   },
   "dependencies": {
     "astro": "^7.5.2"
