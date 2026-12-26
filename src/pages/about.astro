@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<BaseLayout title="プロフィール">
+  <section class="about">
+    <h1>プロフィール</h1>
+    <p>日々のちょっとした文章と、描いたイラストをまとめておく雑記帳です。</p>
+
+    <dl class="meta">
+      <div>
+        <dt>名前</dt>
+        <dd>RAi</dd>
+      </div>
+      <div>
+        <dt>連絡先</dt>
+        <dd>GitHub: <a href="https://github.com/RAi4423">RAi4423</a></dd>
+      </div>
+    </dl>
+
+    <p class="back"><a href={`${base}/`}>← ホームへ戻る</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .about h1 { margin-top: 0; font-size: 1.4rem; }
+  .meta { margin: 24px 0 32px; }
+  .meta > div {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  dt { width: 96px; color: #777; flex-shrink: 0; }
+  dd { margin: 0; color: #222; }
+  .back a { color: #555; text-decoration: none; font-size: 0.9rem; }
+  .back a:hover { text-decoration: underline; }
+</style>

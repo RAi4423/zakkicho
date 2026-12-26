@@ -3,26 +3,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-const notes = Object.values(import.meta.glob("../content/notes/*.md", { eager: true }))
+const recentNotes = Object.values(import.meta.glob("../content/notes/*.md", { eager: true }))
   .sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1))
   .slice(0, 3);
 
-const works = Object.values(import.meta.glob("../content/gallery/*.md", { eager: true }))
+const recentGallery = Object.values(import.meta.glob("../content/gallery/*.md", { eager: true }))
   .sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1))
   .slice(0, 3);
+
+const toBasePath = (p?: string) => {
+  if (!p) return "";
+  return p.startsWith("/") ? `${base}${p}` : `${base}/${p}`;
+};
 ---
-<BaseLayout title="ホーム">
-  <section class="intro">
-    <p>日々のちょっとした文章と、描いたイラストを静かに置いておく場所です。</p>
-  </section>
-
-  <section class="block">
-    <div class="block-head">
-      <h2>最近の雑記</h2>
+<BaseLayout title="雑記帳">
+  <section class="section">
+    <div class="section-head">
+      <h2>最新の雑記</h2>
       <a href={`${base}/notes`}>すべて見る →</a>
     </div>
     <ul class="note-list">
-      {notes.map((post: any) => {
+      {recentNotes.map((post: any) => {
         const slug = post.file.split("/").pop().replace(".md", "");
         return (
           <li>
@@ -34,62 +35,77 @@ const works = Object.values(import.meta.glob("../content/gallery/*.md", { eager:
     </ul>
   </section>
 
-  <section class="block">
-    <div class="block-head">
-      <h2>イラスト</h2>
+  <section class="section">
+    <div class="section-head">
+      <h2>最近のイラスト</h2>
       <a href={`${base}/gallery`}>すべて見る →</a>
     </div>
-    <div class="grid">
-      {works.map((work: any) => {
-        const slug = work.file.split("/").pop().replace(".md", "");
-        const imgSrc = `${base}${work.frontmatter.image}`;
+    <ul class="gallery-grid">
+      {recentGallery.map((item: any) => {
+        const slug = item.file.split("/").pop().replace(".md", "");
+        const imagePath = toBasePath(item.frontmatter.image);
         return (
-          <a href={`${base}/gallery/${slug}`} class="card">
-            <img src={imgSrc} alt={work.frontmatter.title} loading="lazy" />
-            <span>{work.frontmatter.title}</span>
-          </a>
+          <li>
+            <a href={`${base}/gallery/${slug}`}>
+              <img src={imagePath} alt={item.frontmatter.title} loading="lazy" />
+              <div class="caption">
+                <span>{item.frontmatter.title}</span>
+                <time>{item.frontmatter.date}</time>
+              </div>
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .intro { margin-bottom: 48px; color: #444; }
-  .block { margin-bottom: 52px; }
-  .block-head {
+  .section { margin-bottom: 48px; }
+  .section-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 16px;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 8px;
   }
-  .block-head h2 { font-size: 1.05rem; margin: 0; }
-  .block-head a { font-size: 0.9rem; color: #666; text-decoration: none; }
-  .note-list { list-style: none; padding: 0; margin: 0; }
+  .section-head h2 { margin: 0; font-size: 1.15rem; }
+  .section-head a { color: #555; text-decoration: none; font-size: 0.9rem; }
+  .section-head a:hover { text-decoration: underline; }
+
+  .note-list { list-style: none; padding: 0; margin: 12px 0 0; }
   .note-list li {
     display: flex;
     gap: 16px;
-    padding: 12px 0;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 10px 0;
+    border-bottom: 1px solid #f2f2f2;
   }
-  time { color: #888; font-size: 0.9rem; white-space: nowrap; }
+  .note-list time { color: #888; font-size: 0.9rem; white-space: nowrap; }
   .note-list a { color: #222; text-decoration: none; }
   .note-list a:hover { text-decoration: underline; }
-  .grid {
+
+  .gallery-grid {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
   }
-  .card { text-decoration: none; color: #222; font-size: 0.9rem; }
-  .card img {
+  .gallery-grid a { display: block; color: #222; text-decoration: none; }
+  .gallery-grid img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     display: block;
     background: #f5f5f5;
-    margin-bottom: 8px;
   }
-  @media (max-width: 640px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.9rem;
   }
+  .caption time { color: #888; font-size: 0.85rem; white-space: nowrap; }
 </style>

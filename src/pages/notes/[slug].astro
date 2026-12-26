@@ -1,27 +1,33 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export async function getStaticPaths() {
   const posts = Object.values(import.meta.glob("../../content/notes/*.md", { eager: true }));
   return posts.map((post: any) => {
     const slug = post.file.split("/").pop().replace(".md", "");
-    return {
-      params: { slug },
-      props: { post },
-    };
+    return { params: { slug }, props: { post } };
   });
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { post } = Astro.props;
 const { Content } = post;
 ---
 <BaseLayout title={post.frontmatter.title}>
-  <article>
-    <p><a href={`${base}/notes`}>← 一覧へ戻る</a></p>
+  <article class="note">
+    <p class="back"><a href={`${base}/notes`}>← 雑記一覧へ戻る</a></p>
     <h1>{post.frontmatter.title}</h1>
     <time>{post.frontmatter.date}</time>
-    <hr />
-    <Content />
+    <div class="body">
+      <Content />
+    </div>
   </article>
 </BaseLayout>
+
+<style>
+  .note h1 { margin: 12px 0 6px; font-size: 1.5rem; }
+  time { color: #888; font-size: 0.9rem; }
+  .body { margin-top: 24px; line-height: 1.9; }
+  .back a { color: #555; text-decoration: none; font-size: 0.9rem; }
+  .back a:hover { text-decoration: underline; }
+</style>

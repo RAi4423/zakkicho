@@ -2,31 +2,48 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-  const works = Object.values(import.meta.glob("../../content/gallery/*.md", { eager: true }));
-  return works.map((work: any) => {
-    const slug = work.file.split("/").pop().replace(".md", "");
-    return { params: { slug }, props: { work } };
+  const items = Object.values(import.meta.glob("../../content/gallery/*.md", { eager: true }));
+  return items.map((item: any) => {
+    const slug = item.file.split("/").pop().replace(".md", "");
+    return { params: { slug }, props: { item } };
   });
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const { work } = Astro.props;
-const { Content } = work;
+const { item } = Astro.props;
+const { Content } = item;
+
+const imagePath = item.frontmatter.image?.startsWith("/")
+  ? `${base}${item.frontmatter.image}`
+  : `${base}/${item.frontmatter.image}`;
 ---
-<BaseLayout title={work.frontmatter.title}>
-  <article class="work">
-    <p><a href={`${base}/gallery`}>← イラスト一覧へ戻る</a></p>
-    <h1>{work.frontmatter.title}</h1>
-    <time>{work.frontmatter.date}</time>
-    <figure>
-      <img src={`${base}${work.frontmatter.image}`} alt={work.frontmatter.title} />
-    </figure>
-    <Content />
+<BaseLayout title={item.frontmatter.title}>
+  <article class="artwork">
+    <p class="back"><a href={`${base}/gallery`}>← イラスト一覧へ戻る</a></p>
+    <h1>{item.frontmatter.title}</h1>
+    <time>{item.frontmatter.date}</time>
+
+    <div class="image-wrap">
+      <img src={imagePath} alt={item.frontmatter.title} />
+    </div>
+
+    <div class="caption">
+      <Content />
+    </div>
   </article>
 </BaseLayout>
 
 <style>
-  .work figure { margin: 24px 0; }
-  .work img { max-width: 100%; height: auto; display: block; }
+  .artwork h1 { margin: 12px 0 6px; font-size: 1.5rem; }
   time { color: #888; font-size: 0.9rem; }
+  .image-wrap { margin: 24px 0; }
+  .image-wrap img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    background: #f5f5f5;
+  }
+  .caption { line-height: 1.8; color: #333; }
+  .back a { color: #555; text-decoration: none; font-size: 0.9rem; }
+  .back a:hover { text-decoration: underline; }
 </style>
