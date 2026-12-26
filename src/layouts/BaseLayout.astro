@@ -1,5 +1,6 @@
 ---
 const { title = "雑記帳" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 <!doctype html>
 <html lang="ja">
@@ -14,9 +15,9 @@ const { title = "雑記帳" } = Astro.props;
     <header class="site-header">
       <a href="/" class="site-title">雑記帳</a>
       <nav>
-        <a href="/notes">雑記</a>
-        <a href="/gallery">イラスト</a>
-        <a href="/about">プロフィール</a>
+        <a href={`${base}/notes`}>雑記</a>
+        <a href={`${base}/gallery`}>イラスト</a>
+        <a href={`${base}/about`}>プロフィール</a>
       </nav>
     </header>
 

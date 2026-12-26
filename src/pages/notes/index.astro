@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 const posts = Object.values(import.meta.glob("../../content/notes/*.md", { eager: true }));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 posts.sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1));
 ---
 <BaseLayout title="雑記">
@@ -11,7 +12,7 @@ posts.sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1
       return (
         <li>
           <time>{post.frontmatter.date}</time>
-          <a href={`/notes/${slug}`}>{post.frontmatter.title}</a>
+          <a href={`${base}/notes/${slug}`}>{post.frontmatter.title}</a>
         </li>
       );
     })}

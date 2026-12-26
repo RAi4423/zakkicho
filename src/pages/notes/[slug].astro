@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export async function getStaticPaths() {
   const posts = Object.values(import.meta.glob("../../content/notes/*.md", { eager: true }));
@@ -17,7 +18,7 @@ const { Content } = post;
 ---
 <BaseLayout title={post.frontmatter.title}>
   <article>
-    <p><a href="/notes">← 一覧へ戻る</a></p>
+    <p><a href={`${base}/notes`}>← 一覧へ戻る</a></p>
     <h1>{post.frontmatter.title}</h1>
     <time>{post.frontmatter.date}</time>
     <hr />
