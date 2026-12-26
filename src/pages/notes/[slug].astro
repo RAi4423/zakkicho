@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = Object.values(import.meta.glob("../../content/notes/*.md", { eager: true }));
+  return posts.map((post: any) => {
+    const slug = post.file.split("/").pop().replace(".md", "");
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = post;
+---
+<BaseLayout title={post.frontmatter.title}>
+  <article>
+    <p><a href="/notes">← 一覧へ戻る</a></p>
+    <h1>{post.frontmatter.title}</h1>
+    <time>{post.frontmatter.date}</time>
+    <hr />
+    <Content />
+  </article>
+</BaseLayout>

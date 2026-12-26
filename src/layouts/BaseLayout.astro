@@ -1,0 +1,70 @@
+---
+const { title = "雑記帳" } = Astro.props;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | 雑記帳</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="site-title">雑記帳</a>
+      <nav>
+        <a href="/notes">雑記</a>
+        <a href="/gallery">イラスト</a>
+        <a href="/about">プロフィール</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <small>© 2026 雑記帳</small>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    font-family: "Noto Sans JP", system-ui, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    line-height: 1.8;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid #eeeeee;
+    margin-bottom: 40px;
+  }
+  .site-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #111;
+  }
+  nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  nav a:hover { color: #000; }
+  .site-footer {
+    margin-top: 80px;
+    padding: 24px 0;
+    border-top: 1px solid #eeeeee;
+    color: #888;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const works = Object.values(import.meta.glob("../../content/gallery/*.md", { eager: true }))
+  .sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1));
+---
+<BaseLayout title="イラスト">
+  <h1>イラスト</h1>
+  <div class="grid">
+    {works.map((work: any) => {
+      const slug = work.file.split("/").pop().replace(".md", "");
+      return (
+        <a href={`${base}/gallery/${slug}`} class="card">
+          <img src={`${base}${work.frontmatter.image}`} alt={work.frontmatter.title} loading="lazy" />
+          <div class="meta">
+            <strong>{work.frontmatter.title}</strong>
+            <time>{work.frontmatter.date}</time>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .card { text-decoration: none; color: #222; }
+  .card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #f5f5f5;
+    margin-bottom: 8px;
+  }
+  .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+  time { color: #888; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

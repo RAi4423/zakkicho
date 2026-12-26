@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const works = Object.values(import.meta.glob("../../content/gallery/*.md", { eager: true }));
+  return works.map((work: any) => {
+    const slug = work.file.split("/").pop().replace(".md", "");
+    return { params: { slug }, props: { work } };
+  });
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { work } = Astro.props;
+const { Content } = work;
+---
+<BaseLayout title={work.frontmatter.title}>
+  <article class="work">
+    <p><a href={`${base}/gallery`}>← イラスト一覧へ戻る</a></p>
+    <h1>{work.frontmatter.title}</h1>
+    <time>{work.frontmatter.date}</time>
+    <figure>
+      <img src={`${base}${work.frontmatter.image}`} alt={work.frontmatter.title} />
+    </figure>
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .work figure { margin: 24px 0; }
+  .work img { max-width: 100%; height: auto; display: block; }
+  time { color: #888; font-size: 0.9rem; }
+</style>

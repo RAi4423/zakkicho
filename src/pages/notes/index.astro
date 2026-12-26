@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const posts = Object.values(import.meta.glob("../../content/notes/*.md", { eager: true }));
+posts.sort((a: any, b: any) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1));
+---
+<BaseLayout title="雑記">
+  <h1>雑記</h1>
+  <ul class="note-list">
+    {posts.map((post: any) => {
+      const slug = post.file.split("/").pop().replace(".md", "");
+      return (
+        <li>
+          <time>{post.frontmatter.date}</time>
+          <a href={`/notes/${slug}`}>{post.frontmatter.title}</a>
+        </li>
+      );
+    })}
+  </ul>
+</BaseLayout>
+
+<style>
+  .note-list { list-style: none; padding: 0; }
+  .note-list li {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  time { color: #888; font-size: 0.9rem; white-space: nowrap; }
+  a { color: #222; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
